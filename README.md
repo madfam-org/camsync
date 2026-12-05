@@ -42,7 +42,8 @@ languages. Preview it locally with `node site/server/dev.mjs` (port 18770). Depl
 
 ## Development
 
-No dependencies, nothing to install. Node 22 (`.nvmrc`).
+The studio and landing use Node 22 (`.nvmrc`) with no npm dependencies. The optional
+[synthetic readback MCP tool](scripts/mcp-server/README.md) has its own setup.
 
 | Command             | What                                                        |
 | ------------------- | ----------------------------------------------------------- |
