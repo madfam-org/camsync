@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "product": "camsync",
+  "service": "camsync",
+  "owner": "camsync",
+  "coverage": "partial",
+  "source_revision": "d99023ddcf8105b4d5f26b59360c56feb8dae08f",
+  "observed_at": "2026-12-09T13:18:24+00:00",
+  "capabilities": [
+    {
+      "id": "synthetic-measurements",
+      "label": "Consultar ejemplos de medición",
+      "job": "Leer ejemplos sintéticos de los campos de medición para preparar una integración.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/camsync/blob/d99023ddcf8105b4d5f26b59360c56feb8dae08f/scripts/mcp-server/server.mjs",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "get_synthetic_readback_examples",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/camsync/blob/d99023ddcf8105b4d5f26b59360c56feb8dae08f/scripts/mcp-server/server.mjs",
+          "setup": "scripts/mcp-server/README.md"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
