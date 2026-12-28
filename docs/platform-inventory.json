@@ -4,8 +4,8 @@
   "service": "camsync",
   "owner": "camsync",
   "coverage": "partial",
-  "source_revision": "d99023ddcf8105b4d5f26b59360c56feb8dae08f",
-  "observed_at": "2026-12-09T13:18:24+00:00",
+  "source_revision": "84dbc4d85e487d642d32ec797156f9ab49548e9f",
+  "observed_at": "2026-12-28T07:49:26+00:00",
   "capabilities": [
     {
       "id": "synthetic-measurements",
@@ -13,7 +13,7 @@
       "job": "Leer ejemplos sintéticos de los campos de medición para preparar una integración.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/camsync/blob/d99023ddcf8105b4d5f26b59360c56feb8dae08f/scripts/mcp-server/server.mjs",
+      "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/scripts/mcp-server/server.mjs#L56-L79",
       "surfaces": [
         {
           "kind": "mcp",
@@ -21,8 +21,52 @@
           "action": "read",
           "access": "local_client",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/camsync/blob/d99023ddcf8105b4d5f26b59360c56feb8dae08f/scripts/mcp-server/server.mjs",
+          "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/scripts/mcp-server/server.mjs#L40-L78",
+          "server": "camsync-synthetic-readback",
+          "transport": "stdio",
           "setup": "scripts/mcp-server/README.md"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "local-take",
+      "label": "Grabar una toma desde el Mac",
+      "job": "Ajustar el encuadre y controlar el inicio y el fin de la grabación en un iPhone. El estudio guarda el archivo original en el Mac.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/studio/public/cam.html#L253-L257",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/control",
+          "action": "write",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/studio/public/control.html#L133-L160",
+          "first_action": "Conecta el iPhone al estudio local, concede los permisos de cámara y micrófono y comprueba la vista previa antes de grabar.",
+          "setup": "studio/README.md"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "take-review",
+      "label": "Revisar las tomas guardadas",
+      "job": "Consultar las dimensiones, los fotogramas por segundo y la duración de las tomas recientes. Detectar avisos de audio o de imagen y archivos que no se pudieron medir.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/studio/takes.mjs#L131-L153",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/control#recordings",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/camsync/blob/84dbc4d85e487d642d32ec797156f9ab49548e9f/studio/public/control.html#L229-L257",
+          "first_action": "Abre Recordings en el panel local del Mac y revisa las mediciones de la toma.",
+          "setup": "studio/README.md"
         }
       ],
       "offers": []
